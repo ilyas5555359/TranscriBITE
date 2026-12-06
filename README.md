@@ -1,258 +1,220 @@
 # TranscriBITE
 
-## Présentation
+**Privacy-First AI-Powered Audio & Video Transcription Platform**
 
-TranscriBITE est une application locale de transcription audio et vidéo développée dans le cadre d'un projet de stage.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
+![AI](https://img.shields.io/badge/Artificial_Intelligence-412991?style=for-the-badge)
+![Offline](https://img.shields.io/badge/Offline-First-success?style=for-the-badge)
 
-L'objectif du projet est de proposer une plateforme capable de transformer automatiquement des fichiers audio ou vidéo en texte, puis de générer un résumé du contenu grâce à l'intelligence artificielle, tout en fonctionnant entièrement en local.
+## Overview
 
-Aucune donnée n'est envoyée vers un service Cloud.
+TranscriBITE is a privacy-focused, AI-powered platform designed to automatically convert audio and video files into text and generate intelligent summaries using locally hosted machine learning models.
 
----
+Developed as part of an engineering internship project, TranscriBITE provides an alternative to cloud-based transcription services by processing media directly on the user's machine.
 
-# Objectifs
+The platform is designed to operate offline once the required dependencies and AI models have been installed.
 
-Les principaux objectifs de TranscriBITE sont :
+## Key Features
 
-- importer des fichiers audio ou vidéo
-- détecter automatiquement le type de média
-- extraire l'audio des vidéos
-- analyser les caractéristiques du média
-- produire une transcription
-- générer un résumé (optionnel)
-- permettre le téléchargement des résultats
+- **Automatic Speech Recognition** — Audio transcription powered by Faster-Whisper.
+- **AI-Powered Summarization** — Local text summarization using Ollama.
+- **Multimedia Processing** — Audio extraction from video files using FFmpeg.
+- **Multilingual Support** — Automatic language detection and transcription.
+- **Media Validation** — File format, size and MIME type verification.
+- **Quality Analysis** — Media quality assessment before processing.
+- **Progress Tracking** — Monitoring of processing stages and job status.
+- **Result Export** — TXT, JSON and PDF output support.
+- **Data Privacy** — Local processing without external AI API calls.
+- **Modular Architecture** — Maintainable and extensible service-oriented backend.
 
----
+## Technology Stack
 
-# Fonctionnalités
+| Component | Technology |
+|---|---|
+| Programming Language | Python, JavaScript |
+| Backend Framework | FastAPI |
+| Frontend | React |
+| Speech Recognition | Faster-Whisper |
+| AI Summarization | Ollama |
+| Multimedia Processing | FFmpeg |
+| Data Validation | Pydantic |
+| ASGI Server | Uvicorn |
+| Testing | Pytest |
+| Version Control | Git & GitHub |
 
-## Upload
+## System Architecture
 
-- Import de fichiers audio
-- Import de fichiers vidéo
-- Validation des extensions
-- Validation des types MIME
-- Validation de la taille
-- Génération d'un identifiant UUID
-- Sauvegarde des fichiers
-
----
-
-## Pipeline
-
-Le traitement est entièrement automatisé.
-
-Étapes principales :
-
-1. Upload
-2. Validation
-3. Détection Audio/Vidéo
-4. Analyse qualité
-5. Extraction audio (si nécessaire)
-6. Transcription
-7. Génération du résumé
-8. Préparation des résultats
-9. Téléchargement
-
----
-
-## Progression
-
-Le suivi du traitement permet d'afficher :
-
-- l'étape actuelle
-- le statut
-- le pourcentage
-- les messages de progression
-
----
-
-## Téléchargement
-
-Formats disponibles :
-
-- TXT
-- JSON
-- PDF
-
----
-
-# Architecture
-
-Le projet est organisé autour d'une architecture modulaire.
-
-```text
-Frontend React
-
-↓
-
-API FastAPI
-
-↓
-
-ProcessService
-
-↓
-
-Services spécialisés
-
-↓
-
-Résultats
+```
+flowchart TD
+    A[React Frontend] --> B[FastAPI REST API]
+    B --> C[Processing Service]
+    C --> D[File Validation]
+    D --> E[Media Quality Analysis]
+    E --> F[FFmpeg Audio Processing]
+    F --> G[Faster-Whisper Transcription]
+    G --> H{Summary Requested?}
+    H -->|Yes| I[Ollama Summarization]
+    H -->|No| J[Result Generation]
+    I --> J
+    J --> K[TXT / JSON / PDF Export]
 ```
 
-Les principaux services sont :
+## Processing Workflow
 
-- FileService
-- ProcessService
-- ProgressService
-- AudioService
-- QualityService
-- TranscriptionService
-- SummaryService
-- DownloadService
-- HealthService
+1. Upload an audio or video file.
+2. Validate the uploaded media.
+3. Detect the media type and analyze its quality.
+4. Extract audio if the input is a video.
+5. Generate a transcription using Faster-Whisper.
+6. Generate an optional AI-powered summary.
+7. Prepare the results for export.
+8. Download the processed output.
 
----
+## Project Structure
 
-# Technologies
+```text
+TranscriBITE/
+├── backend/        # REST API and processing services
+├── frontend/       # React user interface
+├── docs/           # Technical documentation
+├── logs/           # Application logs
+├── scripts/        # Utility and automation scripts
+├── storage/        # Media files and processing outputs
+├── tests/          # Application tests
+├── .editorconfig
+├── .gitignore
+├── pytest.ini
+├── LICENSE
+└── README.md
+```
 
-## Backend
+## Getting Started
 
-- Python
-- FastAPI
-- Pydantic
-- Uvicorn
+### Prerequisites
 
----
-
-## Intelligence Artificielle
-
-- Faster-Whisper
-- Ollama
-
----
-
-## Traitement multimédia
-
+- Python 3.11
+- Node.js and npm
 - FFmpeg
+- Ollama
+- Git
 
----
+### Clone the Repository
 
-## Frontend
+```bash
+git clone https://github.com/ilyas5555359/TranscriBITE.git
+cd TranscriBITE
+```
 
-- React
-- JavaScript
+### Create a Python Virtual Environment
 
----
+Linux / macOS:
 
-# Structure du projet
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Windows:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\activate
+```
+
+Refer to the project documentation for dependency installation, AI model configuration and application startup instructions.
+
+### API Documentation
+
+Once the FastAPI backend is running, interactive API documentation is available at:
 
 ```text
-backend/
-frontend/
-storage/
-docs/
-logs/
-scripts/
-tests/
+http://127.0.0.1:8000/docs
 ```
 
-La structure détaillée est décrite dans :
+## Privacy and Security
 
-```
-docs/architecture/Folder_Structure.md
-```
+TranscriBITE follows a local-first approach:
 
----
+- Media processing takes place on the host machine.
+- Speech recognition models are executed locally.
+- Summarization uses locally hosted language models.
+- No external cloud transcription service is required.
+- Internet connectivity is not required during inference once setup is complete.
 
-# Documentation
+## Use Cases
 
-La documentation du projet est disponible dans :
+- Lecture and course transcription
+- Meeting documentation
+- Interview transcription
+- Podcast transcription
+- Educational content summarization
+- Confidential audio and video processing
+- Research and documentation workflows
 
-```
-docs/
-```
+## Testing and Quality Assurance
 
-Elle comprend notamment :
+The project includes dedicated directories for backend and frontend testing.
 
-- Architecture
-- Workflow
-- API Contract
-- Documentation technique
-- Documentation des tests
+The testing strategy covers:
+
+- Media validation
+- API request and response validation
+- Transcription accuracy
+- Error handling
+- Processing performance
+- System integration
+
+## Documentation
+
+Additional technical resources are available in the `docs/` directory:
+
+- System architecture
+- API contracts
+- Processing workflows
+- Project structure
+- Testing documentation
 - Changelog
 
----
+## Development Roadmap
 
-# Tests
+- Backend and frontend integration
+- AI model performance optimization
+- Transcription accuracy improvements
+- Enhanced user experience
+- Automated testing
+- Cross-platform deployment
+- Production-ready packaging
 
-Les tests sont organisés dans :
+## Contributors
 
-```text
-tests/
+Developed collaboratively as part of an engineering internship project.
 
-backend/
+Ilyas EL HAROUGUI — AI & Backend Development
 
-frontend/
-```
+- Faster-Whisper integration
+- Automatic speech recognition
+- Transcription API development
+- Local language model integration
+- AI summarization
+- Model benchmarking
 
-Les campagnes de tests sont documentées dans :
+Oussama ESSEDRAOUI — Full-Stack Development & Architecture
 
-- Test_Plan.md
-- Test_Cases.md
-- Test_Results.md
+- Media processing pipeline
+- File management and validation
+- Frontend development
+- Progress tracking
+- Result export
+- System architecture
 
----
+## Acknowledgments
 
-# Équipe
-
-## Membre 1
-
-Responsabilités :
-
-- Upload
-- Validation
-- Process
-- Progress
-- Download
-- Health
-- Quality
-- Frontend
-- Documentation
-- Architecture
-
----
-
-## Membre 2
-
-Responsabilités :
-
+- OpenAI Whisper
 - Faster-Whisper
-- Transcription
 - Ollama
-- Résumé
-- Modules IA
-
----
-
-# État du projet
-
-Le projet est développé progressivement selon un planning de réalisation en plusieurs phases :
-
-- Conception
-- Développement Backend
-- Documentation
-- Git & GitHub
-- UML
-- Intégration
-- Frontend
-- Tests
-- Optimisation
-- Finalisation
-
----
-
-# Licence
-
-Ce projet est distribué sous la licence définie dans le fichier `LICENSE`.
+- FastAPI
+- FFmpeg
+- React
